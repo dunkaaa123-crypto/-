@@ -16,6 +16,9 @@ service cloud.firestore {
     function admin() { return isOwner() || (hasProfile() && prof().role == '사업부장'); }
     function leader() { return admin() || (hasProfile() && prof().role == '팀장'); }
     function myName() { return hasProfile() ? prof().name : ''; }
+    function watchPath() { return /databases/$(database)/documents/config/watch; }
+    // 사업부장이 '영업활동 감독' 설정에서 추가로 지정한 감독자
+    function watchSup() { return hasProfile() && exists(watchPath()) && myName() in get(watchPath()).data.get('sup', []); }
 
     match /allow/{email} {
       allow read: if signedIn() && (email == em() || member());
@@ -51,6 +54,13 @@ service cloud.firestore {
         && request.resource.data.to is string
         && exists(/databases/$(database)/documents/allow/$(request.resource.data.to));
       allow read, update, delete: if false;
+    }
+    // 영업활동 감독 알림: 팀장·사업부장·지정 감독자가 보내고(보낸 사람 = 본인), 명단 전원이 읽는다
+    match /nudges/{id} {
+      allow read: if member();
+      allow create, update: if admin() || ((leader() || watchSup()) && request.resource.data.runBy == myName()
+        && request.resource.data.to is string && request.resource.data.text is string);
+      allow delete: if admin();
     }
     match /approvals/{id} {
       allow read, create: if member();

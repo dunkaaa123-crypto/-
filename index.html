@@ -171,6 +171,51 @@ tfoot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
 .linked{margin-top:18px;border-top:1px solid var(--ink);padding-top:10px}
 .note{font-size:13px;color:var(--mut);margin-top:24px}
 .banner{background:var(--warnt);color:var(--warn);padding:10px 14px;border-radius:4px;margin-bottom:16px;font-size:14px;font-weight:700}
+.wbanner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-left:4px solid var(--warn);background:var(--warnt);padding:12px 16px;border-radius:4px;margin-bottom:18px}
+.wbanner.alarm{border-left-color:var(--red);background:var(--redt)}
+.wbanner b{display:block;font-size:15px}.wbanner span{font-size:13px;color:var(--mut)}
+.wstat{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13px;color:var(--mut);margin-bottom:12px}
+.wstat i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.wstat.on i{background:var(--ok);box-shadow:0 0 0 4px var(--okt)}
+.wstat b{color:var(--ink);font-size:14px;margin-left:-12px}
+.wflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:22px;counter-reset:f}
+.wflow>div{border:1px solid var(--line);border-top:3px solid var(--brand);border-radius:4px;padding:10px 12px;background:var(--bg);position:relative}
+.wflow>div:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;border-top:2px solid var(--brand);border-right:2px solid var(--brand);transform:translateY(-50%) rotate(45deg);background:var(--bg)}
+.wflow>div>b{display:block;font-size:14px;margin-bottom:2px}.wflow>div>span{font-size:13px;color:var(--mut);line-height:1.5}
+.kpi.warnk .big{color:var(--warn)}
+.wtable tr.w-alarm td{background:color-mix(in srgb,var(--redt) 60%,transparent)}
+.wtable tr.w-warn td{background:color-mix(in srgb,var(--warnt) 60%,transparent)}
+.wsend{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-top:12px}
+.wsend .wf{flex:1 1 320px}
+.wf{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.wf input,.wf textarea{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 8px}
+.wf input[type=number]{width:5.5em}
+.wf textarea{width:100%;resize:vertical}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px;margin:8px 0}
+.wck{display:flex;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.wset{margin-top:28px}
+.wsup{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--ink);font-size:14px}
+.wsup label{display:flex;gap:6px;align-items:center}
+.wneed{background:var(--surf);border-radius:4px;padding:10px 14px;margin:-12px 0 22px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
+.wneed>b{margin-right:6px}
+.udot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:6px;vertical-align:1px}
+.udot.on{background:var(--ok);box-shadow:0 0 0 3px var(--okt)}
+.ucell{display:flex;align-items:center;gap:8px}
+.ubar{width:90px;height:8px;background:var(--surf);border-radius:4px;overflow:hidden;flex:none}
+.ubar i{display:block;height:100%;background:var(--brand)}
+.ubar i.저조{background:var(--warn)}.ubar i.미사용{background:var(--red)}.ubar i.활발{background:var(--ok)}
+.utable td{vertical-align:middle;white-space:nowrap}
+.hm{width:auto;border-collapse:separate;border-spacing:3px;font-size:11px}
+.hm th,.hm td{padding:0;border:0;text-align:center;font-weight:500;color:var(--mut)}
+.hm th.we{color:var(--red);opacity:.7}
+.hm th.nm{text-align:left;padding-right:10px;white-space:nowrap;font-weight:700;color:var(--ink);font-size:13px;position:sticky;left:0;background:var(--bg);z-index:1}
+.hc{display:inline-block;width:16px;height:16px;border-radius:3px;background:var(--surf);border:1px solid var(--line);vertical-align:-3px}
+.hm .hc{display:block}
+.hc.l{background:color-mix(in srgb,var(--brand) 25%,transparent);border-color:transparent}
+.hc.a{background:color-mix(in srgb,var(--brand) 65%,transparent);border-color:transparent}
+.hc.a3{background:var(--brand);border-color:transparent}
+.hm td.we .hc:not(.a):not(.a3):not(.l){opacity:.45}
+@media(max-width:700px){.wflow{grid-template-columns:minmax(0,1fr)}.wflow>div::after{display:none}}
 @media(max-width:900px){.grid2,.hero-empty{grid-template-columns:minmax(0,1fr)}.shell{grid-template-columns:minmax(0,1fr)}#menuBtn{display:inline-block}aside{position:fixed;left:0;top:56px;bottom:0;height:auto;width:min(300px,86vw);z-index:20;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 0 100vmax transparent}.navopen aside{transform:none;box-shadow:0 0 0 100vmax rgb(0 0 0/.35)}}
 @media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:12px;text-align:left}.stack tfoot td{border:0}.funnel .row{grid-template-columns:5em minmax(0,1fr) auto}.month .row{grid-template-columns:4.5em minmax(0,1fr) 5.5em}.brand{font-size:16px}}
 @media(prefers-reduced-motion:reduce){aside,aside summary::before{transition:none}}
@@ -315,6 +360,7 @@ const MENU=[
   {n:'매출 · 수금',c:[['billing','세금계산서 발행·수금 입력'],['ar','채권(미수금) 현황'],['armonth','월별 수금 계획'],['revplan','월별 매출 계획·실적']]},
   {n:'사후관리',c:[['vendor','협력업체(외주인력) 평가'],['vendorsum','협력업체 종합평가 현황']]}]},
  {n:'시스템 관리',c:[
+  {n:'모니터링',c:[['usage','사용 현황 모니터링'],['watch','영업활동 감독 · 알림']]},
   {n:'설정',c:[['org','조직 · 팀 설정'],['users','사용자 · 권한'],['stages','영업단계 설정']]}]}
 ];
 const LEAF={};MENU.forEach(a=>a.c.forEach(b=>b.c.forEach(([id,t])=>LEAF[id]={t,path:[a.n,b.n]})));
@@ -371,13 +417,15 @@ function notiItems(){const it=[];
  for(const c of myCmts())it.push({kind:'cmt',at:num(c.at),open:c.target+':'+c.targetId,who:c.by,role:c.byRole,title:recName(c),body:c.text});
  for(const a of apprPending())it.push({kind:'req',at:num(a.reqAt||a.updatedAt||a.createdAt),open:'approvals:'+a.id,who:a.requester,role:'결재 요청',title:`${a.kind} · ${a.title}`,body:`금액 ${fmt(a.amount)} 백만원 — 승인 또는 반려가 필요합니다.`});
  for(const a of apprDecided())it.push({kind:a.status==='승인'?'ok':'no',at:num(a.updatedAt),open:'approvals:'+a.id,who:a.approver,role:'결재 '+a.status,title:`${a.kind} · ${a.title}`,body:a.status==='승인'?'승인되었습니다.':'반려되었습니다. 의견을 확인하세요.'});
+ for(const n of NUDGES)if(ME.rep&&n.to===ME.rep)it.push({kind:'nudge',at:num(n.at),open:'#act',who:n.auto?'자동 감독':n.from,role:n.auto?'영업활동 감독':(n.role||'')+' · 활동 독려',title:n.days!=null?`최근 ${n.days}일 영업활동 없음`:'영업활동 기록 없음',body:n.text});
+ if(canSupervise()&&WC().on){const w=watchRows().filter(r=>r.lvl!=='ok'&&r.name!==ME.rep);if(w.length)it.push({kind:'watch',at:new Date(TODAY+'T00:00:00').getTime(),open:'#watch',who:'영업활동 점검',role:'오늘',title:`영업활동 없는 인원 ${w.length}명 (경고 ${w.filter(r=>r.lvl==='alarm').length}명)`,body:w.slice(0,6).map(r=>r.name+' '+dsTxt(r)).join(', ')})}
  return it.sort((x,y)=>y.at-x.at)}
 function renderBell(){const b=$('#bell');if(!b)return;const show=!!ME.rep&&!!db;b.hidden=!show;if(!show)return;
  const seen=cmtSeen(),items=notiItems(),pend=items.filter(i=>i.kind==='req').length,unread=items.filter(i=>i.kind!=='req'&&i.at>seen).length,n=pend+unread;
  const bd=$('#bellN');bd.hidden=!n;bd.textContent=n>99?'99+':n;b.title=n?`결재 대기 ${pend}건 · 새 알림 ${unread}건`:'알림';
  const pn=$('#bellPanel');if(!pn.hidden)pn.innerHTML=bellPanelHTML()}
 function bellPanelHTML(){const items=notiItems().slice(0,25),seen=panelSeen??cmtSeen();const canN=typeof Notification!=='undefined'&&Notification.permission==='default'&&FB;
- const tag=i=>i.kind==='req'?'<span class="chip warn">결재 대기</span>':i.kind==='ok'?'<span class="chip ok">승인</span>':i.kind==='no'?'<span class="chip red">반려</span>':'<span class="chip cmt">코멘트</span>';
+ const tag=i=>i.kind==='req'?'<span class="chip warn">결재 대기</span>':i.kind==='ok'?'<span class="chip ok">승인</span>':i.kind==='no'?'<span class="chip red">반려</span>':i.kind==='nudge'?'<span class="chip red">활동 독려</span>':i.kind==='watch'?'<span class="chip warn">활동 점검</span>':'<span class="chip cmt">코멘트</span>';
  return `<h3><span>알림</span><button type="button" class="btn xs" data-bellclose="1">닫기</button></h3>${canN?`<p class="s" style="margin:0 0 8px">다른 창을 보고 있을 때도 알림을 받으려면 <button type="button" class="btn xs" data-notiperm="1">브라우저 알림 켜기</button></p>`:''}${items.length?items.map(i=>`<div class="nitem ${i.kind==='req'||i.at>seen?'new':''}" data-nopen="${esc(i.open)}"><div>${tag(i)} <b>${esc(i.who||'')}</b> <span class="s">${esc(i.role||'')} · ${esc(fmtAt(i.at))}</span></div><div class="s" style="color:var(--ink)">${esc(i.title)}</div><div style="font-size:13px;margin-top:2px">${esc(String(i.body||'').length>90?String(i.body).slice(0,90)+'…':i.body)}</div></div>`).join(''):'<p class="empty">새 알림이 없습니다.</p>'}`}
 /* ---- 메일 알림 (Firebase 버전: mail 컬렉션 → Trigger Email 확장이 발송) ---- */
 const SITE=()=>location.origin+location.pathname;
@@ -393,7 +441,8 @@ let PRES={},presT=null;
 const ONLINE_MS=5*60*1000,BEAT_MS=2*60*1000;
 const isOnline=p=>p&&p.online!==false&&Date.now()-num(p.at)<ONLINE_MS;
 function ago(t){const m=Math.floor((Date.now()-num(t))/60000);return m<1?'방금':m<60?m+'분 전':m<1440?Math.floor(m/60)+'시간 전':Math.floor(m/1440)+'일 전'}
-async function beat(online=true){if(!db||!ME.id||!ME.rep||!canWrite)return;try{await db.doc('presence/'+ME.id).set({name:ME.rep,role:ME.owner&&ME.role!=='팀장'?'사업부장':ME.role,team:ME.team||'',at:Date.now(),online})}catch(e){}}
+async function beat(online=true){if(!db||!ME.id||!ME.rep||!canWrite||!presLoaded)return;const prev=PRES[ME.id]||{},days={...(prev.days||{})},k=ymd(new Date());if(online)days[k]=num(days[k])+1;const cut=ymd(new Date(Date.now()-120*86400000));for(const d of Object.keys(days))if(d<cut)delete days[d];
+ const doc={name:ME.rep,role:ME.owner&&ME.role!=='팀장'?'사업부장':ME.role,team:ME.team||'',at:Date.now(),online,days};PRES[ME.id]=doc;try{await db.doc('presence/'+ME.id).set(doc)}catch(e){}}
 function startPresence(){if(presT)return;beat();presT=setInterval(()=>{if(document.visibilityState==='visible')beat();renderWho()},BEAT_MS);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')beat()});
  addEventListener('pagehide',()=>{beat(false)})}
@@ -402,8 +451,95 @@ function renderWho(){const b=$('#who');if(!b)return;const show=!!db&&!!ME.rep;b.
 function whoPanelHTML(){const all=whoList(),on=all.filter(isOnline).sort((a,b)=>a.name.localeCompare(b.name,'ko')),off=all.filter(p=>!isOnline(p)).sort((a,b)=>num(b.at)-num(a.at));const team=p=>p.team?teamName(p.team):'';
  const row=(p,o)=>`<div class="wrow"><i class="dot ${o?'':'off'}"></i><b>${esc(p.name)}</b><span class="s" style="margin-left:0">${esc(p.role||'')}${team(p)?' · '+esc(team(p)):''}</span><span class="s">${o?'접속 중':esc(ago(p.at))}</span></div>`;
  return `<h3><span>실시간 접속자 ${on.length}명</span><button type="button" class="btn xs" data-whoclose="1">닫기</button></h3>${on.length?on.map(p=>row(p,true)).join(''):'<p class="empty">지금 접속한 사람이 없습니다.</p>'}${off.length?`<p class="s" style="margin:12px 0 4px">최근 접속</p>${off.slice(0,15).map(p=>row(p,false)).join('')}`:''}<p class="s" style="margin-top:10px">2분마다 갱신되며, 5분 넘게 신호가 없으면 접속 종료로 표시됩니다.</p>`}
+/* ---------- 사용 현황 모니터링 · 영업활동 감독 ---------- */
+let WATCH=null,NUDGES=[],nudgeLoaded=false,nudgeKnown=new Set(),presLoaded=false,autoRan=false;const LOADED=new Set();
+const NMSG='{이름}님, {기간} 등록된 영업활동이 없습니다. 진행 중인 영업기회의 고객 접촉 내용(방문·미팅·전화 등)을 영업활동으로 등록해 주세요.';
+const WDEF={on:true,warn:7,alarm:14,login:7,repeat:3,lead:false,mail:true,sup:[],msg:''};
+const WC=()=>{const c={...WDEF,...(WATCH||{})};c.sup=Array.isArray(c.sup)?c.sup:[];return c};
+const DAY=86400000;
+const dayDiff=(a,b=TODAY)=>a?Math.round((new Date(b+'T00:00:00')-new Date(String(a).slice(0,10)+'T00:00:00'))/DAY):Infinity;
+const dKey=t=>ymd(new Date(num(t)));
+const hashStr=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.codePointAt(0))>>>0;return h.toString(36)};
+function presOf(name){let at=0,online=false;const days={};for(const p of Object.values(PRES)){if(p.name!==name)continue;if(num(p.at)>at)at=num(p.at);if(isOnline(p))online=true;for(const[k,v] of Object.entries(p.days||{}))days[k]=(days[k]||0)+num(v)}if(at&&!days[dKey(at)])days[dKey(at)]=1;return{at,days,online}}
+const isSup=()=>!!ME.rep&&WC().sup.includes(ME.rep);
+const canSupervise=()=>canWrite&&!!db&&!!ME.rep&&(ME.owner||ME.role==='팀장'||ME.role==='사업부장'||isSup());
+const canWatchCfg=()=>canWrite&&!!db&&(ME.owner||ME.role==='사업부장');
+function seeUser(u){if(ME.full||isSup())return !F.scope||u.team===F.scope;if(ME.role==='팀장')return u.name===ME.rep||(!!ME.team&&u.team===ME.team);return u.name===ME.rep}
+const lastActOf=name=>RAW.activities.reduce((m,a)=>{const d=String(a.date||'');return a.owner===name&&d<=TODAY&&d>m?d:m},'');
+function usageRows(P){const from=addDays(-(P-1)),fromT=new Date(from+'T00:00:00').getTime(),wd=Math.max(1,Math.round(P*5/7)),wks=P/7;
+ return users().filter(u=>u.name&&seeUser(u)).map(u=>{const pr=presOf(u.name),ld=Object.entries(pr.days).filter(([d])=>d>=from&&d<=TODAY);const loginDays=ld.length,beats=sum(ld,([,v])=>num(v));
+  const acts=RAW.activities.filter(a=>a.owner===u.name&&String(a.date||'')>=from&&String(a.date||'')<=TODAY).length;
+  const oppNew=RAW.opps.filter(o=>o.owner===u.name&&num(o.createdAt)>=fromT).length,oppUpd=RAW.opps.filter(o=>o.owner===u.name&&num(o.updatedAt)>=fromT).length;
+  const appr=RAW.approvals.filter(a=>a.requester===u.name&&num(a.createdAt||a.updatedAt)>=fromT).length;
+  const sL=Math.min(1,loginDays/wd),sA=Math.min(1,acts/(wks*2)),sO=Math.min(1,oppUpd/Math.max(1,wks));
+  const score=Math.round(100*(.4*sL+.4*sA+.2*sO));
+  const grade=(!loginDays&&!acts&&!oppUpd)?'미사용':score>=60?'활발':score>=30?'보통':'저조';
+  return{...u,pr,loginDays,wd,mins:beats*2,acts,oppNew,oppUpd,appr,lastAct:lastActOf(u.name),score,grade}})}
+const LV={ok:0,warn:1,alarm:2};
+function watchRow(u){const c=WC(),lastAct=lastActOf(u.name),ds=dayDiff(lastAct),pr=presOf(u.name),lg=pr.at?dayDiff(dKey(pr.at)):Infinity;
+ const ns=NUDGES.filter(n=>n.to===u.name).sort((a,b)=>num(b.at)-num(a.at));
+ return{...u,lastAct,ds,pr,lg,noLogin:lg>=c.login,open:RAW.opps.filter(o=>o.owner===u.name&&isOpen(o)).length,lastN:ns[0]||null,nN:ns.length,lvl:ds>=c.alarm?'alarm':ds>=c.warn?'warn':'ok'}}
+const isTarget=u=>u.role==='영업대표'||(WC().lead&&u.role==='팀장');
+function watchRows(){return users().filter(u=>u.name&&seeUser(u)&&isTarget(u)).map(watchRow).sort((a,b)=>LV[b.lvl]-LV[a.lvl]||(a.ds===b.ds?0:b.ds>a.ds?1:-1)||a.name.localeCompare(b.name,'ko'))}
+const dsTxt=r=>isFinite(r.ds)?r.ds+'일':'기록 없음';
+const fillMsg=(r,tpl)=>String(tpl||NMSG).replaceAll('{이름}',r.name).replaceAll('{기간}',isFinite(r.ds)?`최근 ${r.ds}일 동안`:'지금까지').replaceAll('{일수}',isFinite(r.ds)?String(r.ds):'-');
+async function sendNudge(r,auto,tpl){const c=WC(),text=fillMsg(r,tpl||c.msg||NMSG);const id=(auto?'auto-':'m-')+TODAY+'-'+hashStr(r.name)+(auto?'':'-'+Date.now().toString(36));
+ const d={to:r.name,from:auto?'자동 감독':ME.rep,runBy:ME.rep,role:auto?'자동 감독':(ME.owner&&ME.role!=='팀장'?'사업부장':ME.role),auto:!!auto,level:r.lvl,days:isFinite(r.ds)?r.ds:null,lastAct:r.lastAct||'',text,at:Date.now()};
+ await db.collection('nudges').doc(id).set(d);
+ if(c.mail)await queueMail(r.name,'nudge',`영업활동 등록 요청 · ${isFinite(r.ds)?'최근 '+r.ds+'일 활동 없음':'활동 기록 없음'}`,[text,`마지막 영업활동: ${r.lastAct||'없음'}`,`진행 중인 영업기회: ${r.open}건`,auto?'영업활동 자동 감독 기준에 따라 발송된 알림입니다.':`${ME.rep}님이 보낸 알림입니다.`],'#act');
+ return d}
+async function autoWatch(){const c=WC();if(autoRan||!c.on||!canSupervise())return;if(!['activities','opps','members','reps','presence','nudges','watch'].every(k=>LOADED.has(k)))return;autoRan=true;
+ const key='sh_aw_'+ME.id;try{if(localStorage.getItem(key)===TODAY)return}catch(e){}
+ const due=watchRows().filter(r=>r.lvl!=='ok'&&r.name!==ME.rep&&!(r.lastN&&dayDiff(dKey(r.lastN.at))<c.repeat));
+ let n=0;for(const r of due){try{await sendNudge(r,true);n++}catch(e){}}
+ try{localStorage.setItem(key,TODAY)}catch(e){}
+ if(n)toast('영업활동 자동 감독',`영업활동이 없는 ${n}명에게 등록 요청 알림을 보냈습니다.`,'#watch')}
+function myWatchBanner(){if(!ME.rep||!db||!WC().on)return'';const u=users().find(x=>x.name===ME.rep);if(!u||!isTarget(u))return'';const r=watchRow(u);if(r.lvl==='ok')return'';
+ return `<div class="wbanner ${r.lvl}"><div><b>${isFinite(r.ds)?`최근 ${r.ds}일 동안 등록된 영업활동이 없습니다.`:'아직 등록된 영업활동이 없습니다.'}</b><span>감독 기준: ${WC().warn}일 이상 활동이 없으면 팀장·사업부장에게 표시되고 알림이 갑니다. 진행 중인 영업기회 ${r.open}건.</span></div><button class="btn pri sm w" data-new="activities">+ 영업활동 등록</button></div>`}
+const gChip=g=>`<span class="chip ${g==='활발'?'ok':g==='보통'?'ink':g==='저조'?'warn':'red'}">${g}</span>`;
+const lvChip=l=>l==='alarm'?'<span class="chip red">경고</span>':l==='warn'?'<span class="chip warn">주의</span>':'<span class="chip ok">정상</span>';
+const minsTxt=m=>m<60?m+'분':(m/60).toFixed(m<600?1:0)+'시간';
+function vUsage(){
+ const P=num(F.uP)||30,rf=F.uRole||'';const rows=usageRows(P).filter(r=>!rf||r.role===rf).sort((a,b)=>b.score-a.score||b.acts-a.acts||a.name.localeCompare(b.name,'ko'));
+ const mine=!ME.full&&ME.role!=='팀장'&&!isSup();
+ const wk=addDays(-6),wau=rows.filter(r=>Object.keys(r.pr.days).some(d=>d>=wk)).length,dau=rows.filter(r=>r.pr.days[TODAY]).length,cnt=g=>rows.filter(r=>r.grade===g).length;
+ const HM=P===7?14:28,days=Array.from({length:HM},(_,i)=>addDays(i-HM+1));
+ const actCnt={};for(const a of RAW.activities){const d=String(a.date||'');if(d>=days[0]&&d<=TODAY){const k=a.owner+'|'+d;actCnt[k]=(actCnt[k]||0)+1}}
+ const bar=r=>`<div class="ubar" title="활용도 ${r.score}점"><i class="${r.grade}" style="width:${Math.max(2,r.score)}%"></i></div><b class="num">${r.score}</b>`;
+ const need=rows.filter(r=>r.grade==='저조'||r.grade==='미사용');
+ const filt=`<div class="filters"><select data-f="uP" aria-label="기간">${[[7,'최근 7일'],[30,'최근 30일'],[90,'최근 90일']].map(([k,l])=>`<option value="${k}" ${P===k?'selected':''}>${l}</option>`).join('')}</select>${mine?'':`<select data-f="uRole" aria-label="역할">${opts(ROLES_L,rf,'전체 역할')}</select>`}<span class="s">활용도 = 접속일 40% + 영업활동(주 2건 기준) 40% + 영업기회 갱신(주 1건 기준) 20%</span></div>`;
+ return head('사용 현황 모니터링',mine?'내 시스템 사용 현황입니다. 팀장·사업부장은 팀 전체의 사용 현황을 봅니다.':'누가 시스템을 잘 쓰고 있고 누가 쓰지 않는지 접속·영업활동·영업기회 갱신 기록으로 보여 줍니다.',`${canSupervise()?'<a class="btn w" href="#watch">영업활동 감독 열기</a>':''}`)+filt+
+ `<div class="kpis">${kpi('대상 인원',rows.length,'명')}${kpi('오늘 접속',dau,'명')}${kpi('최근 7일 접속',wau,'명 · '+pct(wau,rows.length)+'%')}${kpi('활발',cnt('활발'),'명')}${kpi('보통',cnt('보통'),'명')}${kpi('저조',cnt('저조'),'명',cnt('저조')?'alert':'')}${kpi('미사용',cnt('미사용'),'명',cnt('미사용')?'alert':'')}</div>`+
+ (need.length&&!mine?`<div class="wneed"><b>관리가 필요한 사람 ${need.length}명</b> ${need.map(r=>`<span class="chip ${r.grade==='미사용'?'red':'warn'}">${esc(r.name)} · ${r.grade}${r.pr.at?'':' (접속 기록 없음)'}</span>`).join(' ')}${canSupervise()?' <a class="btn xs" href="#watch">활동 알림 보내기 →</a>':''}</div>`:'')+
+ `<div class="sec"><h2>사용자별 활용도 순위 · ${P===7?'최근 7일':P===30?'최근 30일':'최근 90일'}</h2>${rows.length?`<div class="scroll"><table class="stack utable"><thead><tr><th>순위</th><th>이름</th><th>역할 · 팀</th><th>활용도</th><th>등급</th><th class="n">접속일</th><th class="n">사용 시간</th><th class="n">영업활동</th><th class="n">기회 신규 / 갱신</th><th class="n">품의</th><th>마지막 접속</th><th>마지막 활동</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td data-l="순위"><b class="num">${i+1}</b></td><td data-l="이름"><span class="udot ${r.pr.online?'on':''}" title="${r.pr.online?'접속 중':''}"></span><b>${esc(r.name)}</b></td><td data-l="역할 · 팀">${esc(r.role)}${r.team?' · '+esc(teamName(r.team)):''}</td><td data-l="활용도"><div class="ucell">${bar(r)}</div></td><td data-l="등급">${gChip(r.grade)}</td><td class="n" data-l="접속일">${r.loginDays} / ${r.wd}일</td><td class="n" data-l="사용 시간">${r.mins?'약 '+minsTxt(r.mins):'-'}</td><td class="n" data-l="영업활동">${r.acts}건</td><td class="n" data-l="기회 신규 / 갱신">${r.oppNew} / ${r.oppUpd}</td><td class="n" data-l="품의">${r.appr}</td><td data-l="마지막 접속">${r.pr.online?'<span class="chip ok">접속 중</span>':r.pr.at?esc(ago(r.pr.at)):'<span class="chip red">기록 없음</span>'}</td><td data-l="마지막 활동">${r.lastAct?esc(r.lastAct)+` <span class="s">(${dayDiff(r.lastAct)}일 전)</span>`:'<span class="s">없음</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">표시할 사용자가 없습니다. ‘사용자 · 권한’에서 명단을 먼저 등록하세요.</p>'}</div>`+
+ (rows.length?`<div class="sec" style="margin-top:28px"><h2>일별 사용 기록 · 최근 ${HM}일</h2><p class="s" style="margin-top:-4px"><span class="hc"></span> 접속 안 함 <span class="hc l"></span> 접속 <span class="hc a"></span> 영업활동 등록 (진할수록 많음)</p><div class="scroll"><table class="hm"><thead><tr><th></th>${days.map(d=>{const w=new Date(d+'T00:00:00').getDay();return `<th class="${w===0||w===6?'we':''}" title="${d}">${d===TODAY?'오늘':num(d.slice(8))}</th>`}).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th class="nm">${esc(r.name)}</th>${days.map(d=>{const a=actCnt[r.name+'|'+d]||0,l=!!r.pr.days[d],w=new Date(d+'T00:00:00').getDay();return `<td class="${w===0||w===6?'we':''}"><i class="hc ${a>=3?'a3':a?'a':l?'l':''}" title="${esc(r.name)} · ${d} · ${l?'접속':'미접속'}${a?' · 활동 '+a+'건':''}"></i></td>`}).join('')}</tr>`).join('')}</tbody></table></div></div>`:'')+
+ `<p class="note">접속 기록은 이 기능이 배포된 뒤부터 쌓입니다(접속 중 2분마다 기록). 사용 시간은 화면을 열어 둔 시간의 추정치입니다. 영업활동은 활동일, 영업기회는 등록·수정 시각 기준입니다.</p>`}
+function vWatch(){
+ const c=WC(),sup=canSupervise(),cfg=canWatchCfg(),rows=watchRows(),bad=rows.filter(r=>r.lvl!=='ok'&&r.name!==ME.rep);
+ const names=new Set(rows.map(r=>r.name)),hist=NUDGES.filter(n=>names.has(n.to)).sort((a,b)=>num(b.at)-num(a.at));
+ const wkN=hist.filter(n=>num(n.at)>=Date.now()-7*DAY).length,nl=rows.filter(r=>r.noLogin).length;
+ const supNames=['사업부장 · 팀장',...c.sup];
+ const flow=`<div class="wflow"><div><b>① 매일 자동 점검</b><span>감독자(사업부장·팀장${c.sup.length?'·지정 감독자':''})가 접속하면 하루 한 번 팀원의 마지막 영업활동일을 확인합니다.</span></div><div><b>② 기준 초과 시 알림</b><span>${c.warn}일 이상 활동이 없으면 <b>주의</b>, ${c.alarm}일 이상이면 <b>경고</b>. 해당 영업대표에게 알림 종·화면 안내${c.mail?'·메일':''}로 등록을 요청합니다 (같은 사람은 ${c.repeat}일 간격).</span></div><div><b>③ 감독자 확인 · 독려</b><span>이 화면에서 현황을 보고 직접 알림을 보낼 수 있습니다. 감독자의 알림 종에도 점검 결과가 뜹니다.</span></div></div>`;
+ const stat=`<div class="wstat ${c.on?'on':''}"><i></i><b>자동 감독 ${c.on?'켜짐':'꺼짐'}</b><span>감독자: ${esc(supNames.join(', '))}</span><span>대상: 영업대표${c.lead?'·팀장':''}</span></div>`;
+ const tbl=rows.length?`<div class="scroll"><table class="stack wtable"><thead><tr>${sup?'<th><input type="checkbox" id="nchkAll" aria-label="모두 선택"></th>':''}<th>상태</th><th>이름</th><th>팀</th><th>마지막 영업활동</th><th class="n">무활동</th><th>마지막 접속</th><th class="n">진행 기회</th><th>최근 알림</th>${sup?'<th></th>':''}</tr></thead><tbody>${rows.map(r=>`<tr class="w-${r.lvl}">${sup?`<td data-l="선택">${r.name!==ME.rep?`<input type="checkbox" class="nchk" value="${esc(r.name)}" ${r.lvl!=='ok'?'checked':''} aria-label="${esc(r.name)} 선택">`:''}</td>`:''}<td data-l="상태">${lvChip(r.lvl)}${r.noLogin?' <span class="chip">미접속 '+(isFinite(r.lg)?r.lg+'일':'')+'</span>':''}</td><td data-l="이름"><span class="udot ${r.pr.online?'on':''}"></span><b>${esc(r.name)}</b></td><td data-l="팀">${esc(teamName(r.team)||'-')}</td><td data-l="마지막 영업활동">${esc(r.lastAct||'없음')}</td><td class="n" data-l="무활동"><b class="num" style="color:${r.lvl==='alarm'?'var(--red)':r.lvl==='warn'?'var(--warn)':'inherit'}">${dsTxt(r)}</b></td><td data-l="마지막 접속">${r.pr.online?'접속 중':r.pr.at?esc(ago(r.pr.at)):'기록 없음'}</td><td class="n" data-l="진행 기회">${r.open}건</td><td data-l="최근 알림">${r.lastN?`${esc(ago(r.lastN.at))} · ${r.lastN.auto?'자동':esc(r.lastN.from||'')} <span class="s">(누적 ${r.nN}회)</span>`:'<span class="s">없음</span>'}</td>${sup?`<td data-l="">${r.name!==ME.rep?`<button class="btn xs ${r.lvl!=='ok'?'pri':''}" data-nudge="${esc(r.name)}">알림 보내기</button>`:''}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'<p class="empty">감독 대상이 없습니다. ‘사용자 · 권한’에서 영업대표 명단을 등록하세요.</p>';
+ const num_=(k,l,min,max,u)=>`<label class="wf"><span>${l}</span><span><input type="number" id="w_${k}" value="${esc(c[k])}" min="${min}" max="${max}" ${cfg?'':'disabled'}> ${u}</span></label>`;
+ const cands=users().filter(u=>u.name&&u.role!=='사업부장');
+ const settings=`<div class="sec wset"><h2>감독 기준 설정 ${cfg?'':'<span class="s" style="font-size:13px;font-weight:400">· 사업부장만 바꿀 수 있습니다</span>'}</h2>
+  <label class="wck"><input type="checkbox" id="w_on" ${c.on?'checked':''} ${cfg?'':'disabled'}> 자동 감독 켜기 (감독자가 접속할 때 하루 한 번 점검·알림)</label>
+  <div class="wgrid">${num_('warn','주의 기준',1,60,'일 이상 영업활동 없음')}${num_('alarm','경고 기준',2,120,'일 이상 영업활동 없음')}${num_('login','미접속 표시',1,60,'일 이상 접속 안 함')}${num_('repeat','같은 사람 재알림',1,30,'일 간격')}</div>
+  <label class="wck"><input type="checkbox" id="w_lead" ${c.lead?'checked':''} ${cfg?'':'disabled'}> 팀장도 감독 대상에 포함</label>
+  <label class="wck"><input type="checkbox" id="w_mail" ${c.mail?'checked':''} ${cfg?'':'disabled'}> 알림을 메일로도 보내기${FB?'':' (회사 메일 로그인 버전에서 동작)'}</label>
+  <div class="wf" style="margin-top:8px"><span>추가 감독자 (사업부장·팀장은 기본 감독자)</span><div class="wsup">${cands.length?cands.map(u=>`<label><input type="checkbox" class="w_sup" value="${esc(u.name)}" ${c.sup.includes(u.name)?'checked':''} ${cfg?'':'disabled'}> ${esc(u.name)} <span class="s">${esc(u.role)}</span></label>`).join(''):'<span class="s">명단이 없습니다</span>'}</div></div>
+  <label class="wf" style="margin-top:8px"><span>알림 문구 · {이름} {기간} 은 자동으로 바뀝니다</span><textarea id="w_msg" rows="3" ${cfg?'':'disabled'}>${esc(c.msg||NMSG)}</textarea></label>
+  ${cfg?'<div style="margin-top:10px;display:flex;gap:8px;align-items:center"><button class="btn pri" data-wsave="1">설정 저장</button><span class="s" id="wmsg"></span></div>':''}</div>`;
+ const histH=`<div class="sec" style="margin-top:28px"><h2>알림 발송 기록 ${hist.length?'· '+hist.length+'건':''}</h2>${hist.length?`<div class="scroll"><table class="stack"><thead><tr><th>일시</th><th>받는 사람</th><th>보낸 사람</th><th>단계</th><th>내용</th></tr></thead><tbody>${hist.slice(0,40).map(n=>`<tr><td data-l="일시">${esc(fmtAt(n.at))}</td><td data-l="받는 사람"><b>${esc(n.to)}</b></td><td data-l="보낸 사람">${n.auto?'<span class="chip ink">자동 감독</span>':esc(n.from||'')}</td><td data-l="단계">${lvChip(n.level)}</td><td data-l="내용" style="max-width:32em">${esc(n.text)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">아직 보낸 알림이 없습니다.</p>'}</div>`;
+ return head('영업활동 감독 · 알림',sup?'영업활동이 없는 영업대표를 자동으로 찾아 알림을 보내고, 감독자가 현황을 확인합니다.':'내 영업활동 감독 현황과 받은 알림입니다.',sup&&bad.length?`<button class="btn pri w" data-nudgeall="1">주의·경고 ${bad.length}명 모두에게 알림</button>`:'')+myWatchBanner()+stat+flow+
+ `<div class="kpis">${kpi('감독 대상',rows.length,'명')}${kpi('정상',rows.filter(r=>r.lvl==='ok').length,'명')}${kpi('주의',rows.filter(r=>r.lvl==='warn').length,'명 · '+c.warn+'일+',rows.some(r=>r.lvl==='warn')?'warnk':'')}${kpi('경고',rows.filter(r=>r.lvl==='alarm').length,'명 · '+c.alarm+'일+',rows.some(r=>r.lvl==='alarm')?'alert':'')}${kpi('미접속',nl,'명 · '+c.login+'일+',nl?'alert':'')}${kpi('최근 7일 보낸 알림',wkN,'건')}</div>`+
+ `<div class="sec"><h2>영업대표별 활동 현황</h2>${tbl}${sup&&rows.some(r=>r.name!==ME.rep)?`<div class="wsend"><label class="wf"><span>보낼 문구 (이번 발송에만 적용)</span><textarea id="nmsg" rows="2">${esc(c.msg||NMSG)}</textarea></label><button class="btn w" data-nudgesel="1">선택한 사람에게 알림 보내기</button><span class="s" id="nres"></span></div>`:''}</div>`+
+ histH+(sup?settings:'')}
 let toastT=null,apprPrev=null,OPEN_PARAM=(()=>{try{return new URLSearchParams(location.search).get('open')||''}catch(e){return ''}})();
-function openParam(){if(!OPEN_PARAM)return;const[c,id]=OPEN_PARAM.split(':');const list=c==='approvals'?RAW.approvals:RAW[c];if(!list||!list.some(x=>x.id===id))return;OPEN_PARAM='';try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}openForm(c,id)}
+function goOpen(v){v=String(v||'');if(v[0]==='#'){if(location.hash===v)renderAll();else location.hash=v;return}const[c,id]=v.split(':');openForm(c,id)}
+function openParam(){if(!OPEN_PARAM)return;if(OPEN_PARAM[0]==='#'){const h=OPEN_PARAM;OPEN_PARAM='';try{history.replaceState(null,'',location.pathname)}catch(e){}location.hash=h;return}const[c,id]=OPEN_PARAM.split(':');const list=c==='approvals'?RAW.approvals:RAW[c];if(!list||!list.some(x=>x.id===id))return;OPEN_PARAM='';try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}openForm(c,id)}
 function apprWatch(){if(!ME.rep)return;const cur={};for(const a of RAW.approvals)cur[a.id]=a.status;if(apprPrev){for(const a of RAW.approvals){const was=apprPrev[a.id];if(was===a.status)continue;if(a.status==='결재요청'&&a.approver===ME.rep&&a.requester!==ME.rep)toast(`${a.requester||''}님의 결재 요청`,`${a.kind} · ${a.title}`,'approvals:'+a.id);if(['승인','반려'].includes(a.status)&&was&&a.requester===ME.rep&&a.approver!==ME.rep)toast(`결재 ${a.status}`,`${a.kind} · ${a.title} (${a.approver||''})`,'approvals:'+a.id)}}apprPrev=cur}
 function toast(title,body,target){const t=$('#toast');t.innerHTML=`<b>${esc(title)}</b>${esc(body)}`;t.dataset.open=target||'';t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},8000)}
 function notifyNew(list){for(const c of list){const title=`${c.by||''} ${c.byRole||''}님의 코멘트`,body=`${recName(c)} — ${c.text.length>60?c.text.slice(0,60)+'…':c.text}`;toast(title,body,c.target+':'+c.targetId);
@@ -857,7 +993,7 @@ function vStages(){
 }
 
 const _rg=()=>{if(route()==='goals')recalcGoals()};
-const VIEWS={home:vHome,oppmgmt:vOppMgmt,act:vAct,actrep:vActRep,oppboard:vOppBoard,opplist:vOppList,lost:vLost,cust:vCust,pl:vPL,plmonth:vPLMonth,apprall:()=>vAppr(''),ar:vAR,armonth:vARMonth,vendor:vVendor,vendorsum:vVendorSum,users:vUsers,stages:vStages,org:vOrg,goals:vGoals,goalvs:vGoalVs,forecast:vForecast,revplan:vRevPlan,billing:vBilling,items:vItems,labor:vLabor};
+const VIEWS={home:vHome,oppmgmt:vOppMgmt,act:vAct,actrep:vActRep,oppboard:vOppBoard,opplist:vOppList,lost:vLost,cust:vCust,pl:vPL,plmonth:vPLMonth,apprall:()=>vAppr(''),ar:vAR,armonth:vARMonth,vendor:vVendor,vendorsum:vVendorSum,users:vUsers,stages:vStages,org:vOrg,goals:vGoals,goalvs:vGoalVs,forecast:vForecast,revplan:vRevPlan,billing:vBilling,items:vItems,labor:vLabor,usage:vUsage,watch:vWatch};
 Object.entries(KINDS).forEach(([id,k])=>VIEWS[id]=()=>vAppr(k));
 const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'oppmgmt'};
 
@@ -876,6 +1012,7 @@ function render(force){
  if(r!==lastRoute)force=true;lastRoute=r;
  if(!force&&a&&a.isConnected&&$('#main').contains(a)&&((r==='stages'&&a&&a.dataset&&a.dataset.st)||(r==='org'&&a&&a.dataset&&a.dataset.og)||(a&&a.dataset&&(a.dataset.goal||a.dataset.commit))||(a&&['m_name','m_email','m_bulk','reg_name'].includes(a.id))))return;
  let html='';try{html=VIEWS[r]()}catch(e){html=`<p class="err">화면을 그리는 중 오류가 발생했습니다: ${esc(e.message)}</p>`}
+ if(['home','act','oppmgmt'].includes(r)){const b=myWatchBanner();const i=html.indexOf('<div class="acts">'),j=i<0?-1:html.indexOf('</div></div>',i);if(b&&j>=0)html=html.slice(0,j+12)+b+html.slice(j+12)}
  const free=users().filter(u=>u.mid&&!u.joined&&(!u.isOwnerEntry||ME.owner));
  const roBanner=db&&!canWrite?`<div class="banner" style="background:var(--redt);color:var(--red)"><b>지금 계정은 ‘보기 전용’ 권한이라 이름 등록·영업기회 등록 등 저장이 되지 않습니다.</b><br>소유자(관리자)에게 이 페이지의 <b>Share(공유) 메뉴에서 본인 이메일을 Editor 권한으로 바꿔 달라</b>고 요청하세요. 회사(조직) 밖 계정은 Editor여야 입력할 수 있습니다. 권한이 바뀐 뒤 페이지를 새로고침하면 됩니다.</div>`:'';
  const reg=db&&canWrite&&ME.id&&repsLoaded&&!ME.rep?`<div class="reg"><b>처음 오셨네요. 명단에서 본인 이름을 골라 주세요.</b><span class="s">${free.length?'관리자가 등록한 명단입니다. 이름을 고르면 지정된 팀과 역할이 바로 적용됩니다.':'아직 등록된 명단이 없습니다. 이름을 입력하면 관리자가 팀과 역할을 지정합니다.'}</span>${free.length?`<select id="reg_pick" aria-label="내 이름"><option value="">이름 선택</option>${free.map(u=>`<option value="${esc(u.name)}">${esc(u.name)} · ${esc(u.role)}${u.team?' · '+esc(teamName(u.team)):''}</option>`).join('')}<option value="__other">명단에 없음 (직접 입력)</option></select>`:''}<input id="reg_name" placeholder="예: 홍길동" autocomplete="off" ${free.length?'hidden':''} aria-label="이름 직접 입력"><button class="btn pri" data-reg="1">등록</button><span class="err" id="regErr"></span></div>`:'';
@@ -1072,11 +1209,17 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('#bell')){$('#whoPanel').hidden=true;const pn=$('#bellPanel');if(pn.hidden){panelSeen=cmtSeen();pn.innerHTML=bellPanelHTML();pn.hidden=false;markSeen()}else{pn.hidden=true;panelSeen=null}return}
  if(e.target.closest('[data-bellclose]')){$('#bellPanel').hidden=true;panelSeen=null;return}
  if(e.target.closest('[data-notiperm]')){try{Notification.requestPermission().then(()=>{$('#bellPanel').innerHTML=bellPanelHTML()})}catch(x){}return}
- {const ni=e.target.closest('[data-nopen]');if(ni){const[c,id]=ni.dataset.nopen.split(':');$('#bellPanel').hidden=true;panelSeen=null;openForm(c,id);return}}
- if(e.target.closest('#toast')){const tt=$('#toast');tt.hidden=true;if(tt.dataset.open){const[c,id]=tt.dataset.open.split(':');openForm(c,id)}return}
+ {const ni=e.target.closest('[data-nopen]');if(ni){$('#bellPanel').hidden=true;panelSeen=null;goOpen(ni.dataset.nopen);return}}
+ if(e.target.closest('#toast')){const tt=$('#toast');tt.hidden=true;if(tt.dataset.open)goOpen(tt.dataset.open);return}
  if(!$('#bellPanel').hidden&&!e.target.closest('#bellPanel')){$('#bellPanel').hidden=true;panelSeen=null}
  if(document.body.classList.contains('navopen')&&!e.target.closest('aside')){document.body.classList.remove('navopen');if(!e.target.closest('a'))return}
- const t=e.target.closest('[data-close],[data-new],[data-edit],[data-flow],[data-set],[data-sample],[data-closetab],[data-lost],[data-reopen],[data-qadd],[data-qdel],[data-reg],[data-unreg],[data-madd],[data-mbulk],[data-resync],[data-mdel],[data-mfrom],[data-stg],[data-org],[data-qfull],[data-rvadd],[data-rvdel],[data-rvsplit],[data-mkrev],[data-cmtadd],[data-cmtdel],[data-itadd],[data-itdel],[data-lbperiod],[data-lbadd],[data-lbdel],[data-applyct],[data-lbrev],#delBtn');if(!t)return;
+ const t=e.target.closest('[data-close],[data-new],[data-edit],[data-flow],[data-set],[data-sample],[data-closetab],[data-lost],[data-reopen],[data-qadd],[data-qdel],[data-reg],[data-unreg],[data-madd],[data-mbulk],[data-resync],[data-mdel],[data-mfrom],[data-stg],[data-org],[data-qfull],[data-rvadd],[data-rvdel],[data-rvsplit],[data-mkrev],[data-cmtadd],[data-cmtdel],[data-itadd],[data-itdel],[data-lbperiod],[data-lbadd],[data-lbdel],[data-applyct],[data-lbrev],[data-nudge],[data-nudgeall],[data-nudgesel],[data-wsave],#delBtn');if(!t)return;
+ if(t.dataset.nudge||t.dataset.nudgeall||t.dataset.nudgesel){if(!canSupervise())return;const rs=watchRows().filter(r=>r.name!==ME.rep);const pick=t.dataset.nudge?rs.filter(r=>r.name===t.dataset.nudge):t.dataset.nudgeall?rs.filter(r=>r.lvl!=='ok'):rs.filter(r=>[...document.querySelectorAll('.nchk:checked')].some(x=>x.value===r.name));
+  const out=$('#nres');if(!pick.length){if(out)out.textContent='알림을 보낼 사람을 선택하세요.';return}const tpl=$('#nmsg')?.value.trim()||'';t.disabled=true;let ok=0;for(const r of pick){try{await sendNudge(r,false,tpl);ok++}catch(x){}}
+  t.disabled=false;const msg=ok?`${pick.slice(0,3).map(r=>r.name).join(', ')}${pick.length>3?' 외 '+(pick.length-3)+'명':''}에게 알림을 보냈습니다${WC().mail&&FB?' (메일 포함)':''}.`:'알림을 보내지 못했습니다 (권한 확인 필요).';$('#net').textContent=ok?'알림 발송 완료':'알림 발송 실패';toast(ok?'영업활동 알림 발송':'발송 실패',msg,'');return}
+ if(t.dataset.wsave){if(!canWatchCfg())return;const g=(k,d,lo,hi)=>Math.min(hi,Math.max(lo,Math.round(num($('#w_'+k)?.value)||d)));const warn=g('warn',7,1,60),alarm=Math.max(warn+1,g('alarm',14,2,120));
+  const b={on:$('#w_on').checked,warn,alarm,login:g('login',7,1,60),repeat:g('repeat',3,1,30),lead:$('#w_lead').checked,mail:$('#w_mail').checked,sup:[...document.querySelectorAll('.w_sup:checked')].map(x=>x.value),msg:($('#w_msg').value.trim()===NMSG?'':$('#w_msg').value.trim()),updatedAt:Date.now(),by:ME.rep||''};
+  try{await db.doc('config/watch').set(b);$('#net').textContent='감독 기준 저장됨'}catch(x){const m=$('#wmsg');if(m)m.textContent='저장하지 못했습니다 (사업부장 권한 필요)'}return}
  if(t.dataset.closetab){const id=t.dataset.closetab,i=TABS.indexOf(id);TABS=TABS.filter(x=>x!==id);if(!TABS.length)TABS=['oppmgmt'];saveTabs();if(route()===id){location.hash=TABS[Math.max(0,i-1)]||'oppmgmt'}else{renderTree();renderTabs()}return}
  if(t.dataset.close!==undefined){if(e.target===t||t.tagName==='BUTTON')closeM();return}
  if(t.id==='delBtn'){if(!M.del){M.del=true;t.textContent='한 번 더 누르면 삭제';t.classList.add('red');return}try{await db.collection(M.col).doc(M.id).delete();closeM()}catch(x){$('#ferr').textContent='삭제하지 못했습니다.'}return}
@@ -1172,6 +1315,7 @@ document.addEventListener('change',async e=>{
 function ogEdit(t){const[a,i]=t.dataset.og.split(':');if(!ORGD)return;if(a==='name')ORGD.name=t.value;if(a==='t'&&ORGD.teams[num(i)])ORGD.teams[num(i)].name=t.value}
 function stEdit(t){const[a,i,k]=t.dataset.st.split(':');const s=STG[num(i)];if(!s)return;if(a==='k')s.k=t.value;if(a==='p')s.p=t.value;if(a==='o')s.opt=t.checked;if(a==='r'){s.req=s.req.filter(x=>x!==k);if(t.checked)s.req.push(k)}}
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.goal){recalcGoals();return}if(t.dataset.qd){QD[t.dataset.qd]=t.value;if(t.dataset.qd==='owner')QD._touched=1;return}if(t.dataset.st){stEdit(t);return}if(t.dataset.og){ogEdit(t);return}if(t.id==='f_oppQ'){loadOpp(true);return}if(t.dataset.f&&t.tagName==='INPUT'){F[t.dataset.f]=t.value;render()}if(t.closest('#frm'))calc()});
+document.addEventListener('change',e=>{if(e.target.id==='nchkAll')document.querySelectorAll('.nchk').forEach(x=>x.checked=e.target.checked)});
 document.addEventListener('submit',e=>{if(e.target.id==='quickFrm')quickSave(e);if(e.target.id==='frm')save(e);if(e.target.id==='lostFrm')saveLost(e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(M)closeM();document.body.classList.remove('navopen')}if(e.key==='Enter'&&e.target.id==='reg_name'){e.preventDefault();$('[data-reg]')?.click()}});
 addEventListener('hashchange',()=>{closeM();document.body.classList.remove('navopen');renderAll();scrollTo(0,0)});
@@ -1186,16 +1330,18 @@ async function init(){
  if(!db){net.textContent='저장소 연결 불가';render();return}
  const cols=Object.keys(SCHEMA),done=new Set(),need=cols.length+9;
  const timer=setTimeout(()=>{if(done.size<need)net.textContent='데이터 연결이 지연되고 있습니다'},10000);
- const ok=k=>{done.add(k);if(done.size===need){clearTimeout(timer);net.textContent=canWrite?'실시간 공유 중':'보기 전용'}};
+ const ok=k=>{done.add(k);LOADED.add(k);if(done.size===need){clearTimeout(timer);net.textContent=canWrite?'실시간 공유 중':'보기 전용'}};
  const fail=()=>{clearTimeout(timer);net.textContent='데이터를 불러오지 못했습니다'};
  let ownerFix=false,membersLoaded=false;
  const ownerLink=()=>{if(ownerFix||!ME.owner||!ME.id||!repsLoaded||!membersLoaded)return;const m=MEMBERS.find(x=>x.owner);if(!m)return;const cur=REPS[ME.id];if(cur&&String(cur.name)===m.name)return;ownerFix=true;db.doc('reps/'+ME.id).set({name:m.name,createdAt:cur?.createdAt||Date.now(),updatedAt:Date.now()}).catch(()=>{ownerFix=false})};
  let emailFix=false;
  const emailLink=()=>{if(emailFix||!ME.email||!ME.id||!repsLoaded||!membersLoaded||REPS[ME.id])return;const m=MEMBERS.find(x=>emKey(x.email)===ME.email);if(!m||Object.values(REPS).some(r=>String(r.name)===m.name))return;emailFix=true;db.doc('reps/'+ME.id).set({name:m.name,createdAt:Date.now()}).catch(()=>{emailFix=false})};
- const upd=()=>{ownerLink();emailLink();refreshMe();render();if(ME.rep)startPresence();renderWho();if(done.has('approvals'))apprWatch();renderBell();openParam();if(M&&M.id&&SCHEMA[M.col]&&!RAW[M.col].some(x=>x.id===M.id))closeM()};
+ const upd=()=>{ownerLink();emailLink();refreshMe();render();if(ME.rep)startPresence();renderWho();if(done.has('approvals'))apprWatch();renderBell();openParam();autoWatch();if(M&&M.id&&SCHEMA[M.col]&&!RAW[M.col].some(x=>x.id===M.id))closeM()};
  cols.forEach(c=>db.collection(c).onSnapshot(s=>{RAW[c]=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache)ok(c);upd()},fail));
  db.collection('goals').onSnapshot(s=>{GOALS=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache)ok('goals');upd()},fail);
- db.collection('presence').onSnapshot(s=>{PRES={};s.docs.forEach(d=>PRES[d.id]=d.data());if(!s.metadata.fromCache)ok('presence');renderWho()},()=>{});
+ db.collection('presence').onSnapshot(s=>{const mine=PRES[ME.id];PRES={};s.docs.forEach(d=>PRES[d.id]=d.data());if(mine&&ME.id&&(!PRES[ME.id]||num(PRES[ME.id].at)<num(mine.at)))PRES[ME.id]=mine;if(!s.metadata.fromCache){ok('presence');if(!presLoaded){presLoaded=true;if(presT)beat()}}renderWho();if(['usage','watch'].includes(route()))render();autoWatch()},()=>{});
+ db.collection('nudges').onSnapshot(s=>{NUDGES=s.docs.map(d=>({...d.data(),id:d.id}));if(nudgeLoaded&&ME.rep){const fresh=NUDGES.filter(n=>!nudgeKnown.has(n.id)&&n.to===ME.rep);for(const n of fresh){const ti=n.auto?'영업활동 등록 요청 (자동 감독)':`${n.from||''}님의 영업활동 독려`;toast(ti,n.text,'#act');try{if(FB&&typeof Notification!=='undefined'&&Notification.permission==='granted'&&document.visibilityState!=='visible')new Notification('AX Sales Hub · '+ti,{body:n.text,tag:n.id})}catch(e){}}}NUDGES.forEach(n=>nudgeKnown.add(n.id));if(!s.metadata.fromCache){nudgeLoaded=true;LOADED.add('nudges')}upd()},()=>{});
+ db.doc('config/watch').onSnapshot(s=>{WATCH=s.exists?s.data():null;if(!s.metadata.fromCache)LOADED.add('watch');upd()},()=>{LOADED.add('watch')});
  db.collection('comments').onSnapshot(s=>{CMTS=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache)ok('comments');const l=$('#cmtlist');if(l&&M&&M.id)l.innerHTML=cmtListHTML(M.col,M.id);if(cmtLoaded&&ME.rep){const fresh=CMTS.filter(c=>!cmtKnown.has(c.id)&&c.by!==ME.rep&&recOf(c)?.owner===ME.rep);if(fresh.length)notifyNew(fresh)}CMTS.forEach(c=>cmtKnown.add(c.id));if(!s.metadata.fromCache)cmtLoaded=true;upd()},fail);
  db.collection('commits').onSnapshot(s=>{COMMITS=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache)ok('commits');upd()},fail);
  db.collection('members').onSnapshot(s=>{MEMBERS=s.docs.map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache){membersLoaded=true;ok('members')}upd()},fail);
